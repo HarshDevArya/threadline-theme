@@ -208,7 +208,7 @@
               "type": "variant-picker",
               "settings": {
                 "variant_style": "buttons",
-                "show_swatches": false,
+                "show_swatches": true,
                 "option_label_text_color": "",
                 "variant_style_class": "default",
                 "custom_variant_background": "{{ settings.color_palette.background }}",
@@ -226,11 +226,33 @@
               },
               "blocks": {}
             },
+            "tl_restock_notice_g7TigM": {
+              "type": "tl-restock-notice",
+              "name": "TL Restock notice",
+              "settings": {
+                "message": "Back in stock around [date]."
+              },
+              "blocks": {}
+            },
             "tl_size_chart_NMpkAz": {
               "type": "tl-size-chart",
               "name": "TL Size chart",
               "settings": {
                 "link_label": "Size guide"
+              },
+              "blocks": {}
+            },
+            "product_inventory_JUFcgm": {
+              "type": "product-inventory",
+              "name": "t:names.product_inventory",
+              "settings": {
+                "inventory_threshold": 5,
+                "show_inventory_quantity": true,
+                "text_color": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {}
             },
@@ -326,7 +348,9 @@
             "group_icgrde",
             "divider_VJhene",
             "variant_picker_R3rGDr",
+            "tl_restock_notice_g7TigM",
             "tl_size_chart_NMpkAz",
+            "product_inventory_JUFcgm",
             "buy_buttons_eYQEYi",
             "text_aEtTtq"
           ]
