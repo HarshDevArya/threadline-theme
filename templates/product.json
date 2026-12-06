@@ -226,6 +226,14 @@
               },
               "blocks": {}
             },
+            "tl_size_chart_NMpkAz": {
+              "type": "tl-size-chart",
+              "name": "TL Size chart",
+              "settings": {
+                "link_label": "Size guide"
+              },
+              "blocks": {}
+            },
             "buy_buttons_eYQEYi": {
               "type": "buy-buttons",
               "settings": {
@@ -318,6 +326,7 @@
             "group_icgrde",
             "divider_VJhene",
             "variant_picker_R3rGDr",
+            "tl_size_chart_NMpkAz",
             "buy_buttons_eYQEYi",
             "text_aEtTtq"
           ]
