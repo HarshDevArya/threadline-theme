@@ -1,0 +1,79 @@
+{%- doc -%}
+  Renders a progress bar towards free standard shipping.
+  The threshold comes from Theme settings → Cart and must match the Order amount rate in Markets → Shipping.
+
+  @example
+  {% render 'tl-free-shipping' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign threshold = settings.tl_free_shipping_threshold | times: 100
+  assign total = cart.total_price
+  assign remaining = threshold | minus: total
+  assign percent = 0
+
+  if threshold > 0
+    assign percent = total | times: 100 | divided_by: threshold | at_most: 100
+  endif
+-%}
+
+{%- if settings.tl_free_shipping_enabled
+  and cart.item_count > 0
+  and threshold > 0
+  and cart.currency.iso_code == shop.currency
+-%}
+  <div class="tl-free-shipping">
+    <p class="tl-free-shipping__message">
+      {%- if remaining > 0 -%}
+        Add <strong>{{ remaining | money }}</strong> more for free standard shipping.
+      {%- else -%}
+        You've unlocked free standard shipping.
+      {%- endif -%}
+    </p>
+    <div
+      class="tl-free-shipping__track"
+      role="progressbar"
+      aria-label="Progress towards free standard shipping"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="{{ percent }}"
+    >
+      <span class="tl-free-shipping__fill" style="--tl-progress: {{ percent }}%;"></span>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .tl-free-shipping {
+    display: grid;
+    gap: 0.5rem;
+    padding-block-end: 1rem;
+  }
+
+  .tl-free-shipping__message {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+
+  .tl-free-shipping__track {
+    height: 0.375rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgb(var(--color-foreground-rgb) / 0.12);
+  }
+
+  .tl-free-shipping__fill {
+    display: block;
+    width: var(--tl-progress);
+    height: 100%;
+    border-radius: inherit;
+    background: currentColor;
+    transition: width 0.4s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tl-free-shipping__fill {
+      transition: none;
+    }
+  }
+{% endstylesheet %}

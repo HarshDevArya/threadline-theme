@@ -1619,6 +1619,23 @@
         "step": 1,
         "unit": "px",
         "default": 0
+      },
+      {
+        "type": "header",
+        "content": "TL Free shipping bar"
+      },
+      {
+        "type": "checkbox",
+        "id": "tl_free_shipping_enabled",
+        "label": "Show free shipping bar",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "tl_free_shipping_threshold",
+        "label": "Free shipping threshold (INR)",
+        "info": "Must match the Order amount rate in Markets → Shipping.",
+        "default": 1999
       }
     ]
   },
